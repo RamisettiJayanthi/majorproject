@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sentiment Analysis Settings</title>
+  <style>
+    body { 
+        font-family: Arial, sans-serif;
+        margin: 20px; 
+        background-color:powderblue ;
+    }
+    h2 { 
+        margin-top: 30px; 
+    }
+    .section { 
+        border: 1px solid #ccc;
+        padding: 15px; 
+        margin-bottom: 20px; 
+    }
+    .button {
+         padding: 8px 12px; 
+         margin: 5px; 
+         cursor: pointer; 
+        }
+    .toggle {
+         margin: 5px; 
+        }
+    .slider {
+         width: 200px;
+         }
+  </style>
+</head>
+<body>
+
+  <h1>Settings Page</h1>
+
+  <!-- Data Input & Sources -->
+  <div class="section">
+    <h2>Data Sources</h2>
+    <button class="button">Connect Twitter</button>
+    <button class="button">Connect Facebook</button>
+    <button class="button">Disconnect Source</button>
+    <label>Refresh Interval:
+      <select>
+        <option>5s</option>
+        <option>30s</option>
+        <option>1min</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- Sentiment Analysis Configuration -->
+  <div class="section">
+    <h2>Analysis Configuration</h2>
+    <label>Language:
+      <select>
+        <option>English</option>
+        <option>Spanish</option>
+        <option>French</option>
+      </select>
+    </label><br>
+    <button class="button">Select Model</button>
+    <input type="text" placeholder="Add Keyword">
+    <button class="button">Add Keyword</button><br>
+    Sensitivity: <input type="range" min="1" max="10" class="slider">
+  </div>
+
+  <!-- Visualization Preferences -->
+  <div class="section">
+    <h2>Visualization</h2>
+    <button class="button">Pie Chart</button>
+    <button class="button">Line Graph</button>
+    <button class="button">Heatmap</button><br>
+    <label><input type="checkbox" class="toggle"> Dark Mode</label><br>
+    <label><input type="checkbox" class="toggle"> Enable Real-Time</label>
+  </div>
+
+  <!-- Alerts & Thresholds -->
+  <div class="section">
+    <h2>Alerts</h2>
+    Negative Threshold: <input type="range" min="0" max="100" class="slider"><br>
+    Positive Threshold: <input type="range" min="0" max="100" class="slider"><br>
+    <button class="button">Add Alert Rule</button>
+    <button class="button">Test Alert</button>
+  </div>
+
+  <!-- User & Access Control -->
+  <div class="section">
+    <h2>User & Access</h2>
+    <button class="button">Add User</button><br>
+    <button class="button">Assign Role</button><br>
+    <button class="button">Generate API Key</button><br>
+    <button class="button">Export Settings</button><br>
+  </div>
+    <script>
+    const logBox = document.getElementById("logBox");
+    function logAction(msg) {
+      logBox.innerHTML += "<br>" + msg;
+    }
+
+    // Data Sources
+    document.getElementById("connectTwitter").onclick = () => logAction("Twitter connected.");
+    document.getElementById("connectFacebook").onclick = () => logAction("Facebook connected.");
+    document.getElementById("disconnectSource").onclick = () => logAction("Source disconnected.");
+    document.getElementById("refreshInterval").onchange = (e) => logAction("Refresh interval set to " + e.target.value);
+
+    // Analysis Config
+    document.getElementById("selectModel").onclick = () => logAction("Model selected.");
+    document.getElementById("addKeyword").onclick = () => {
+      const keyword = document.getElementById("keywordInput").value;
+      if (keyword) logAction("Keyword added: " + keyword);
+    };
+    document.getElementById("sensitivitySlider").oninput = (e) => logAction("Sensitivity set to " + e.target.value);
+
+    // Visualization
+    document.getElementById("pieChart").onclick = () => logAction("Pie chart selected.");
+    document.getElementById("lineGraph").onclick = () => logAction("Line graph selected.");
+    document.getElementById("heatmap").onclick = () => logAction("Heatmap selected.");
+    document.getElementById("darkMode").onchange = (e) => logAction("Dark mode " + (e.target.checked ? "enabled" : "disabled"));
+    document.getElementById("realTime").onchange = (e) => logAction("Real-time mode " + (e.target.checked ? "enabled" : "disabled"));
+
+    // Alerts
+    document.getElementById("negThreshold").oninput = (e) => logAction("Negative threshold: " + e.target.value);
+    document.getElementById("posThreshold").oninput = (e) => logAction("Positive threshold: " + e.target.value);
+      document.getElementById("addAlert").onclick = () => logAction("New alert rule added.");
+    document.getElementById("testAlert").onclick = () => alert("Test alert triggered!");
+
+    // User & Access
+    document.getElementById("addUser").onclick = () => logAction("User added.");
+    document.getElementById("assignRole").onclick = () => logAction("Role assigned.");
+    document.getElementById("generateApi").onclick = () => logAction("API key generated.");
+    document.getElementById("exportSettings").onclick = () => logAction("Settings exported.");
+  </script>
+</body>
+</html>

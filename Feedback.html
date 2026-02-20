@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Feedback</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+    }
+
+    .header {
+      background: #333;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .feedback-form {
+      max-width: 600px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .feedback-form h3 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    textarea {
+      width: 100%;
+      height: 80px;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+      font-size: 1em;
+    }
+
+    button {
+      background: linear-gradient(135deg, #4CAF50, #45a049);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #45a049, #4CAF50);
+    }
+
+    .live-feed {
+      max-width: 600px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .live-feed h3 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 6px;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .time {
+      font-size: 0.85em;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    
+  </div>
+
+  <!-- Feedback Form -->
+  <div class="feedback-form">
+    <h3>Share Your Feedback</h3>
+    <form id="feedbackForm">
+      <textarea id="feedbackInput" placeholder="Write your feedback here..."></textarea>
+      <br>
+      <button type="submit">Submit Feedback</button>
+    </form>
+  </div>
+
+  <!-- Live Feed -->
+  <div class="live-feed">
+    <h3>Live Feedback Feed</h3>
+    <ul id="feedbackList">
+      <!-- Feedback entries will appear here -->
+    </ul>
+  </div>
+
+  <script>
+    const form = document.getElementById('feedbackForm');
+    const input = document.getElementById('feedbackInput');
+    const list = document.getElementById('feedbackList');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const feedback = input.value.trim();
+      if (feedback !== "") {
+        const li = document.createElement('li');
+        const time = new Date().toLocaleTimeString();
+        li.innerHTML = `${feedback} <span class="time">${time}</span>`;
+        list.prepend(li); // Add new feedback at the top
+        input.value = ""; // Clear input
+      }
+    });
+  </script>
+</body>
+</html>

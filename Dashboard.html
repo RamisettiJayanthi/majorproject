@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sentiment Analysis Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background-color: #f4f6f9;
+    }
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      background-color: #34495e;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+    }
+    nav .nav-links {
+      display: flex;
+      flex: 1; /* take up available space */
+      justify-content: center;
+    }
+    nav button {
+      margin: 0 10px;
+      padding: 8px 16px;
+      border: none;
+      background-color: #1abc9c;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    nav button:hover {
+      background-color: #16a085;
+    }
+    .logout-btn {
+      margin-left: auto; /* pushes logout to the right */
+      background-color: #e74c3c;    
+    }
+    .logout-btn:hover {
+      background-color: #c0392b;
+    }
+
+    .container {
+      display: flex;
+      padding: 20px;
+    }
+    .feed {
+      flex: 1;
+      margin-right: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .charts {
+      flex: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .chart {
+      background: white;
+      padding: 15px;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sentiment Analysis Dashboard</h1>
+    <p>Real-time analysis of incoming text messages</p>
+  </header>
+
+  <nav>
+    <div class="nav-links">
+      <a href="Live Feed.html"><button>Live Feed</button></a>
+      <a href="Analytics.html"><button>Analytics</button></a>
+      <a href="setting.html"><button>Settings</button></a>
+      <a href="Alerts.html"><button>Alerts</button></a>
+      <a href="Upload.html"><button>Upload</button></a>
+      <a href="Feedback.html"><button>Feedback</button></a>
+    </div>
+    <button class="logout-btn" id="logoutBtn">Logout</button>
+  </nav>
+
+  <div class="container">
+    <div class="feed">
+      <h2>Live Sentiment Feed</h2>
+      <p>✔ The event was amazing! <strong style="color:green;">POSITIVE</strong></p>
+      <p>✘ I'm disappointed with the new update <strong style="color:red;">NEGATIVE</strong></p>
+      <p>➖ Just okay, nothing special <strong style="color:gray;">NEUTRAL</strong></p>
+    </div>
+
+    <div class="charts">
+      <div class="chart">
+        <h3>Sentiment Distribution</h3>
+        <p>[Pie Chart Placeholder]</p>
+      </div>
+      <div class="chart">
+        <h3>Sentiment Trend</h3>
+        <p>[Line Chart Placeholder]</p>
+      </div>
+      <div class="chart">
+        <h3>Sentiment by Source</h3>
+        <p>[Bar Chart Placeholder]</p>
+      </div>
+      <div class="chart">
+        <h3>Alerts</h3>
+        <p>No alerts triggered</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("logoutBtn").addEventListener("click", function() {
+      // Clear stored user data if any
+      localStorage.removeItem("userData");
+      alert("You have been logged out.");
+      // Redirect to login page
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

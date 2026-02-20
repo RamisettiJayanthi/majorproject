@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <style>
+        body {
+            background-image: url(https://thumbs.dreamstime.com/b/magnifying-glass-focusing-happy-emojis-amidst-negative-feedback-social-media-reactions-ai-generated-close-up-shot-369042020.jpg);
+            background-size: cover;
+        }
+        .form-container {
+            background-color: lightcoral;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: auto;
+        }
+        button {
+            background-color: green;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: darkgreen;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <form id="signupForm">
+            <div>
+                <label for="firstName" class="form-label">First Name</label><br>
+                <input type="text" id="firstName" class="form-control" placeholder="Enter first name"><br><br>
+            </div>
+            <div>
+                <label for="lastName" class="form-label">Last Name</label><br>
+                <input type="text" id="lastName" class="form-control" placeholder="Enter last name"><br><br>
+            </div>
+            <div>
+                <label for="username" class="form-label">Username</label><br>
+                <input type="text" id="username" class="form-control" placeholder="Enter username"><br><br>
+            </div>
+            <div>
+                <label for="password" class="form-label">Password</label><br>
+                <input type="password" id="password" class="form-control" placeholder="Enter valid password"><br><br>
+            </div>
+            <div class="mb-3">
+                <label for="gender" class="form-label">Gender</label><br>
+                <select id="gender" class="form-select" name="gender">
+                    <option selected disabled>Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select><br><br>
+            </div>
+            <div class="mb-3">
+                <label for="platform" class="form-label">Preferred Platform</label><br>
+                <select id="platform" class="form-select" name="platform">
+                    <option selected disabled>Select</option>
+                    <option value="Twitter">Twitter</option>
+                    <option value="Reddit">Reddit</option>
+                </select><br><br>
+            </div>
+            <div>
+                <button type="submit">Sign Up</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("signupForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            // Capture form values
+            const user = {
+                firstName: document.getElementById("firstName").value,
+                lastName: document.getElementById("lastName").value,
+                username: document.getElementById("username").value,
+                password: document.getElementById("password").value,
+                gender: document.getElementById("gender").value,
+                platform: document.getElementById("platform").value
+            };
+
+            // Store in localStorage
+            localStorage.setItem("userData", JSON.stringify(user));
+
+            alert("Sign up successful! You can now log in.");
+            window.location.href = "login.html"; // Redirect to login page
+        });
+    </script>
+</body>
+</html>

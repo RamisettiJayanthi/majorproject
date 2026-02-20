@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sentiment Stream Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+    }
+
+    .header {
+      color:black;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .dashboard {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 45%;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .live-feed {
+      list-style: none;
+      padding: 0;
+    }
+
+    .live-feed li {
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .positive {
+      background: #e6ffe6;
+      color: green;
+    }
+
+    .negative {
+      background: #ffe6e6;
+      color: red;
+    }
+
+    .neutral {
+      background: #f2f2f2;
+      color: gray;
+    }
+
+    .time {
+      font-size: 0.85em;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Sentiment Stream Dashboard</h1>
+    <p>Real-time Sentiment Analysis</p>
+  </div>
+
+  <div class="dashboard">
+    <!-- Sentiment Trend Chart -->
+    <div class="card">
+      <h3>Sentiment Trend</h3>
+      <canvas id="sentimentChart"></canvas>
+    </div>
+
+    <!-- Live Analysis Feed -->
+    <div class="card">
+      <h3>Live Analysis Feed</h3>
+      <ul class="live-feed">
+        <li class="positive">✅ Absolutely love this product! <span class="time">04:51:25 PM</span></li>
+        <li class="positive">✅ Outstanding value! Highly recommended! <span class="time">04:51:22 PM</span></li>
+        <li class="negative">❌ The customer service was unhelpful and rude. <span class="time">04:51:19 PM</span></li>
+        <li class="positive">✅ Exceeded all my expectations! Fantastic! <span class="time">04:51:16 PM</span></li>
+        <li class="neutral">⎯ Just okay, nothing special <span class="time">04:51:13 PM</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // Chart.js line chart for sentiment trend
+    const ctx = document.getElementById('sentimentChart').getContext('2d');
+    const sentimentChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['04:49', '04:50', '04:51'],
+        datasets: [
+          {
+            label: 'Positive',
+            data: [30, 45, 55],
+            borderColor: 'green',
+            backgroundColor: 'rgba(0,128,0,0.2)',
+            fill: true
+          },
+          {
+            label: 'Neutral',
+            data: [20, 25, 18],
+            borderColor: 'orange',
+            backgroundColor: 'rgba(255,165,0,0.2)',
+            fill: true
+          },
+          {
+            label: 'Negative',
+            data: [15, 10, 8],
+            borderColor: 'red',
+            backgroundColor: 'rgba(255,0,0,0.2)',
+            fill: true
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' }
+        },
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

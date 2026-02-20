@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>File Upload Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .upload-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 350px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input[type="file"] {
+      margin: 15px 0;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #0078d7;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #005a9e;
+    }
+
+    #fileInfo {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="upload-container">
+    <h2>Upload a File</h2>
+    <form id="uploadForm">
+      <input type="file" id="fileInput" />
+      <br>
+      <button type="submit">Upload</button>
+    </form>
+    <div id="fileInfo">No file selected</div>
+  </div>
+
+  <script>
+    const uploadForm = document.getElementById("uploadForm");
+    const fileInput = document.getElementById("fileInput");
+    const fileInfo = document.getElementById("fileInfo");
+
+    uploadForm.addEventListener("submit", function(event) {
+      event.preventDefault(); // prevent page reload
+
+      const file = fileInput.files[0];
+      if (file) {
+        fileInfo.textContent = "Uploaded file: " + file.name;
+        // Here you could send the file to a server using fetch or AJAX
+      } else {
+        fileInfo.textContent = "Please select a file before uploading.";
+      }
+    });
+  </script>
+</body>
+</html>

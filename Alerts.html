@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sentiment Analysis Alerts</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color:peachpuff; 
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      margin-top: 20px;
+      color: #444;
+    }
+
+    .section {
+      background:peachpuff;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .button {
+      background: #0078d7;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 14px;
+      margin: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .button:hover {
+      background: #005a9e;
+    }
+
+    input[type="range"] {
+      width: 200px;
+      margin: 10px 0;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0;
+      color: #555;
+    }
+
+    #alertFeed {
+      border: 1px solid #ccc;
+      background: #fafafa;
+      padding: 15px;
+      border-radius: 6px;
+      min-height: 80px;
+    }
+
+    #alertFeed p {
+      margin: 5px 0;
+      padding: 6px;
+      border-radius: 4px;
+    }
+
+    /* Severity colors */
+    .critical {
+      background: #ffdddd;
+      border: 1px solid #ff4c4c;
+      color: #a60000;
+    }
+
+    .warning {
+      background: #fff4cc;
+      border: 1px solid #ffcc00;
+      color: #664d00;
+    }
+
+    .positive {
+      background: #ddffdd;
+      border: 1px solid #33cc33;
+      color: #006600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="section">
+    <h2>Alerts Page</h2>
+
+    <!-- Add Alert Rule -->
+    <button class="button" id="addAlert">Add New Alert</button>
+    <button class="button" id="editAlert">Edit Alert</button>
+    <button class="button" id="deleteAlert">Delete Alert</button><br><br>
+
+    <!-- Thresholds -->
+    Negative Threshold: <input type="range" min="0" max="100" id="negThreshold"><br>
+    Positive Threshold: <input type="range" min="0" max="100" id="posThreshold"><br>
+
+    <!-- Channels -->
+    <label><input type="checkbox" id="emailNotify"> Email Notifications</label>
+    <label><input type="checkbox" id="smsNotify"> SMS Notifications</label>
+    <label><input type="checkbox" id="popupNotify"> Dashboard Pop-ups</label>
+
+    <!-- Active Alerts -->
+    <h3>Active Alerts</h3>
+    <div id="alertFeed">No alerts yet...</div>
+  </div>
+
+  <script>
+    const alertFeed = document.getElementById("alertFeed");
+
+    function addAlertMessage(msg, type) {
+      const p = document.createElement("p");
+      p.textContent = msg;
+      p.className = type; // critical, warning, positive
+      alertFeed.appendChild(p);
+    }
+
+    document.getElementById("addAlert").onclick = () => addAlertMessage("New alert rule added.", "warning");
+    document.getElementById("editAlert").onclick = () => addAlertMessage("Alert rule edited.", "positive");
+    document.getElementById("deleteAlert").onclick = () => addAlertMessage("Alert rule deleted.", "critical");
+
+    document.getElementById("negThreshold").oninput = (e) => addAlertMessage(`Negative threshold set to ${e.target.value}%`, "critical");
+    document.getElementById("posThreshold").oninput = (e) => addAlertMessage(`Positive threshold set to ${e.target.value}%`, "positive");

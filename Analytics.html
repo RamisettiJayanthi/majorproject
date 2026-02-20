@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sentiment Analytics</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+    }
+
+    .header {
+      background: #333;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .metrics {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px;
+    }
+
+    .metric-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 22%;
+      text-align: center;
+    }
+
+    .metric-card h3 {
+      margin: 0;
+      font-size: 1.2em;
+      color: #555;
+    }
+
+    .metric-card p {
+      font-size: 1.5em;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .dashboard {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 45%;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .live-feed {
+      list-style: none;
+      padding: 0;
+    }
+
+    .live-feed li {
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .positive {
+      background: #e6ffe6;
+      color: green;
+    }
+
+    .negative {
+      background: #ffe6e6;
+      color: red;
+    }
+
+    .neutral {
+      background: #f2f2f2;
+      color: gray;
+    }
+
+    .time {
+      font-size: 0.85em;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Sentiment Analytics Dashboard</h1>
+    <p>Monitor performance and sentiment trends</p>
+  </div>
+
+  <!-- Metrics Section -->
+  <div class="metrics">
+    <div class="metric-card">
+      <h3>Total Analyzed</h3>
+      <p>1.2M</p>
+      <small>+12.5%</small>
+    </div>
+    <div class="metric-card">
+      <h3>Avg. Response Time</h3>
+      <p>45ms</p>
+      <small>-8.2%</small>
+    </div>
+    <div class="metric-card">
+      <h3>Accuracy Rate</h3>
+      <p>98.5%</p>
+      <small>+0.3%</small>
+    </div>
+    <div class="metric-card">
+      <h3>Active Streams</h3>
+      <p>24</p>
+      <small>+4</small>
+    </div>
+  </div>
+
+  <!-- Dashboard Section -->
+  <div class="dashboard">
+    <!-- Sentiment Breakdown Chart -->
+    <div class="card">
+      <h3>Sentiment Breakdown</h3>
+      <canvas id="sentimentPie"></canvas>
+    </div>
+
+    <!-- Sentiment Trend Chart -->
+    <div class="card">
+      <h3>Sentiment Trend</h3>
+      <canvas id="sentimentTrend"></canvas>
+    </div>
+  </div>
+
+  <script>
+    // Pie chart for sentiment breakdown
+    const pieCtx = document.getElementById('sentimentPie').getContext('2d');
+    new Chart(pieCtx, {
+      type: 'pie',
+      data: {
+        labels: ['Positive', 'Neutral', 'Negative'],
+        datasets: [{
+          data: [579998, 385763, 236781],
+          backgroundColor: ['green', 'orange', 'red']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+
+    // Line chart for sentiment trend
+    const trendCtx = document.getElementById('sentimentTrend').getContext('2d');
+    new Chart(trendCtx, {
+      type: 'line',
+      data: {
+        labels: ['04:49', '04:50', '04:51'],
+        datasets: [
+          {
+            label: 'Positive',
+            data: [30, 45, 55],
+            borderColor: 'green',
+            backgroundColor: 'rgba(0,128,0,0.2)',
+            fill: true
+          },
+          {
+            label: 'Neutral',
+            data: [20, 25, 18],
+            borderColor: 'orange',
+            backgroundColor: 'rgba(255,165,0,0.2)',
+            fill: true
+          },
+          {
+            label: 'Negative',
+           data: [15, 10, 8],
+            borderColor: 'red',
+            backgroundColor: 'rgba(255,0,0,0.2)',
+            fill: true
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' }
+        },
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
